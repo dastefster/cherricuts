@@ -9,7 +9,7 @@
 <body>
 <main>
 <h1>Cherri Shortcuts Privacy Policy</h1>
-<p class="muted">Effective October 20, 2026 · Last updated November 21, 2026</p>
+<p class="muted">Effective October 20, 2026 · Last updated December 2, 2026</p>
 
 <p class="lead">Cherri Shortcuts doesn't collect your personal data. Your code stays on your device, with one exception: when you tap Export, your shortcut has to be signed so iOS will accept it. By default it is sent to a signing server run by the developer. If you set up the optional Cherri Helper app on your Mac, it is signed on your own Mac instead, and the developer's server is not involved.</p>
 
@@ -18,6 +18,7 @@
 <li>The Cherri code you write in the editor.</li>
 <li>Your settings: editor font, font size, light and dark themes, whether Export asks first, and whether you've seen the welcome screen.</li>
 <li>Whether you've unlocked Cherri Premium (a simple on-device flag, see Purchases below).</li>
+<li>If you use the app's own Shortcuts actions, the lines the Log Step action writes to the Shortcut Log, and whether logging is paused (see Shortcuts actions below).</li>
 </ul>
 <p>All of this is stored locally in the app's own storage. Compiling happens entirely on your device and uses no network connection.</p>
 
@@ -41,6 +42,11 @@
 <p>Import turns a shortcut you already have back into Cherri code. You give Cherri Shortcuts an iCloud link to the shortcut, either by pasting it into the app or by choosing Cherri Shortcuts in the Shortcuts app's share sheet. Nothing is requested until you tap Import or share a link.</p>
 <p>To get the shortcut, the app contacts <strong>Apple's iCloud sharing service</strong> (<code>icloud.com</code>) and downloads the shortcut file from the address iCloud returns. Apple can see the link you asked for and your device's IP address, and Apple's own policies govern that. The app then converts the shortcut into Cherri code on your device. The developer does not receive the link, the shortcut, or the code.</p>
 <p>When you share a link from the Shortcuts app, a small extension passes the link to Cherri Shortcuts through storage that only the app and its extension can reach. The link is deleted as soon as the app picks it up, and the app ignores and deletes a link that has been waiting more than 15 minutes.</p>
+
+<h2>Shortcuts actions: everything stays on your device</h2>
+<p>Cherri Shortcuts adds a few actions of its own to the Shortcuts app: Log Step, Get Cherri Code, Edit in Cherri and Edit Shortcut in Cherri. They run on your device and use no network connection. Nothing they handle is sent to the developer or to anyone else by the app.</p>
+<p><strong>Log Step</strong> adds a line to the Shortcut Log: the message your shortcut gave it, its level (info, success, warning or error) and the time. The log is a text file in storage that only the app and its own actions can reach, and you can read it in Settings under Shortcut Log. It holds about 256 KB, after which the oldest lines are dropped. The trash button in the log deletes everything in it, and the pause button stops new lines from being written. The messages are whatever your own shortcut chooses to log, so please don't log passwords or other secrets.</p>
+<p><strong>Get Cherri Code</strong>, <strong>Edit in Cherri</strong> and <strong>Edit Shortcut in Cherri</strong> work with a shortcut file or some Cherri code that the Shortcuts app hands to the action. A shortcut is converted into Cherri code on your device. To open code in the editor, the action leaves it in a small file in the same shared storage. The app deletes that file as soon as it picks the code up, and ignores and deletes code that has been waiting more than 15 minutes. What your own shortcut does with code that Get Cherri Code gives back is up to you.</p>
 
 <h2>What we don't do</h2>
 <ul>
